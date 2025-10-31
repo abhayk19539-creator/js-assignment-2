@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <script>
+        // String Manipulation & Template Literals Assignment (Alternative Code)
+
+// Get user sentence
+const inputSentence = prompt("Please enter a sentence:");
+
+// Function to count words
+function countWords(str) {
+  let words = str.match(/\b\w+\b/g);
+  return words ? words.length : 0;
+}
+
+// Ask for word replacement inputs
+const findWord = prompt("Enter the word to be replaced:");
+const changeWord = prompt("Enter the new word:");
+
+// Replace the word using RegExp (case-insensitive)
+const updatedSentence = inputSentence.replace(new RegExp(findWord, "gi"), changeWord);
+
+// Ask for substring to check
+const searchPart = prompt("Enter a substring to search for:");
+const found = inputSentence.toLowerCase().includes(searchPart.toLowerCase());
+
+// Prepare the output using template literals
+const output = `
+--- String Manipulation Results ---
+Entered Sentence: ${inputSentence}
+Word Count: ${countWords(inputSentence)}
+Modified Sentence: ${updatedSentence}
+Substring "${searchPart}" Found: ${found ? "Yes ✅" : "No ❌"}
+----------------------------------
+`;
+
+alert(output);
+
+    </script>
+</body>
+</html>
